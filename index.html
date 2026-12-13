@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+		}
+		html, body {
+			height: 100%;
+			font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+		}
+		#page {
+			width: 100%;
+			height: 100vh;
+			display: flex;
+			justify-content: center;
+			margin: 0, auto;
+			background-color: #F4E6C2;
+		}
+		.main{
+			display: flex;
+			flex-direction: column;
+			min-width: 360px;
+			max-width: 49%;
+			width: 100%;
+			height: 100vh;
+			align-items: center;
+		}
+		.main section {
+			width: 100%;
+			text-align: center;
+			line-height: 62px;
+			font-size: 28px;
+		}
+		.main section:nth-child(1) {
+			height: 68px;
+			border-radius: 0 0 35px 35px;
+			background-color: #2C3323;
+			letter-spacing: .3em;
+			color: #515E40;
+		}
+		.main section:nth-child(3) {
+			height: 68px;
+			border-radius: 35px 35px 0 0;
+			background-color: #B69C69;
+			letter-spacing: .5em;
+			color: #9C8354;
+
+			p:nth-child(2) {
+				letter-spacing: 0;
+			}
+		}
+
+		.main section:nth-child(2) {
+			flex-grow: .91;
+			margin: auto 0;
+			border-radius: 35px;
+			background-color: #fff;
+			overflow: hidden;
+
+			.date {
+				background-color: #6B6253;
+				font-size: 35px;
+				color: #FFF2CE;
+				height: 68px;
+			}
+
+			.lection {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				height: 100%;
+
+				p:nth-child(2), p:nth-child(1), p:nth-child(3) {
+					width: 100%;
+					color: #B69C69;
+				}
+
+				p:nth-child(1), p:nth-child(3) {
+					height: 70px;
+					font-size: 28px;
+				}
+
+				p:nth-child(3) {
+					font-size: 18px;
+				}
+
+				p:nth-child(2) {
+					flex-grow: .85;
+					display: flex;
+					align-items: center;
+					justify-content: center; 
+
+					b{
+						/*display: block;*/
+						font-size: 49px;
+						margin-top: -70px;
+					}
+				}
+			}
+		}
+		#page article {
+			position: fixed;
+			width: 100%;
+			height: 100vh;
+
+			div {
+				position: absolute;
+				left: 50%;
+				transform: translateX(-50%);
+				/*margin: 0, auto;*/
+				background-color: #fff;
+				min-width: 300px;
+				max-width: 70%;
+				width: 100%;
+				height: 100%;
+				overflow: scroll;
+			}
+
+			table, td {
+				border-top: 1px dotted #777;
+				border-collapse: collapse;
+			}
+
+			h3 {
+				display: block;
+				color: #515E40;
+				background-color: #2C3323;
+				text-align: center;
+				height: 50px;
+				line-height: 50px;
+			}
+
+			table {
+				width: 100%;
+
+				tr:hover {
+					color: #fea;
+					background-color: #2C3323;
+				}
+
+				td {
+					padding: 5px;
+					text-align: center;
+				}
+			}
+		}
+
+		.show {
+			display: none;
+		}
+
+	</style>
+</head>
+<body>
+	<div id="page">
+
+		<div class="main">
+			<section>缩写对照表</section>
+			<section>
+				<div class="date">{{.Day}}</div>
+				<div class="lection">
+					<p>今日阅读</p>
+					<p>
+						<b>{{.Lection}}</b>
+					</p>
+					<p>{{.Type}}</p>
+				</div>
+			</section>
+			<section>
+				<p class="title">背诵经节</p>
+				<p class="recite">{{.Recite}}</p>
+			</section>
+		</div>
+
+		<article class="tb">
+			<div id="tableO">
+				<table>
+					<h3>旧约</h3>
+					<tr><th>序</th><th>全称</th><th>缩写</th></tr>
+					<tr><td>1</td><td>创世纪</td><td> 创</td></tr>
+					<tr><td>2</td><td>出埃及记</td><td> 出</td></tr>
+					<tr><td>3</td><td>利未记</td><td> 利</td></tr>
+					<tr><td>4</td><td>民数记</td><td> 民</td></tr>
+					<tr><td>5</td><td>申命记</td><td> 申</td></tr>
+					<tr><td>6</td><td>约书亚记</td><td> 书</td></tr>
+					<tr><td>7</td><td>士师记</td><td> 士</td></tr>
+					<tr><td>8</td><td>路得记</td><td> 得</td></tr>
+					<tr><td>9</td><td>撒母耳记上</td><td> 撒上</td></tr>
+					<tr><td>10</td><td>撒母耳记下</td><td> 撒下</td></tr>
+					<tr><td>11</td><td>列王纪上</td><td> 王上</td></tr>
+					<tr><td>12</td><td>列王纪下</td><td> 王下</td></tr>
+					<tr><td>13</td><td>历代志上</td><td> 代上</td></tr>
+					<tr><td>14</td><td>历代志下</td><td> 代下</td></tr>
+					<tr><td>15</td><td>以斯拉书</td><td> 拉</td></tr>
+					<tr><td>16</td><td>尼希米记</td><td> 尼</td></tr>
+					<tr><td>17</td><td>以斯帖记</td><td> 斯</td></tr>
+					<tr><td>18</td><td>约伯记</td><td> 伯</td></tr>
+					<tr><td>19</td><td>诗篇</td><td> 诗</td></tr>
+					<tr><td>20</td><td>箴言</td><td> 箴</td></tr>
+					<tr><td>21</td><td>传道书</td><td> 传</td></tr>
+					<tr><td>22</td><td>雅歌</td><td> 歌</td></tr>
+					<tr><td>23</td><td>以赛亚书</td><td> 赛</td></tr>
+					<tr><td>24</td><td>耶利米书</td><td> 耶</td></tr>
+					<tr><td>25</td><td>耶利米哀歌</td><td> 哀</td></tr>
+					<tr><td>26</td><td>以西结书</td><td> 结</td></tr>
+					<tr><td>27</td><td>但以理书</td><td> 但</td></tr>
+					<tr><td>28</td><td>何西阿书</td><td> 何</td></tr>
+					<tr><td>29</td><td>约珥书</td><td> 珥</td></tr>
+					<tr><td>30</td><td>阿摩司书</td><td> 摩</td></tr>
+					<tr><td>31</td><td>俄巴底亚书</td><td> 俄</td></tr>
+					<tr><td>32</td><td>约拿书</td><td> 拿</td></tr>
+					<tr><td>33</td><td>弥迦书</td><td> 弥</td></tr>
+					<tr><td>34</td><td>那鸿书</td><td> 鸿</td></tr>
+					<tr><td>35</td><td>哈巴谷书</td><td> 哈</td></tr>
+					<tr><td>36</td><td>西番雅书</td><td> 番</td></tr>
+					<tr><td>37</td><td>哈该书</td><td> 该</td></tr>
+					<tr><td>38</td><td>撒加利亚书</td><td> 亚</td></tr>
+					<tr><td>39</td><td>玛拉基书</td><td> 玛</td></tr>
+				</table>
+				<table>
+					<h3>新约</h3>
+					<tr><th>序</th><th>全称</th><th>缩写</th></tr>
+					<tr><td>1</td><td>马太福音</td><td> 太</td></tr>
+					<tr><td>2</td><td>马可福音</td><td> 可</td></tr>
+					<tr><td>3</td><td>路加福音</td><td> 路</td></tr>
+					<tr><td>4</td><td>约翰福音</td><td> 约</td></tr>
+					<tr><td>5</td><td>使徒行传</td><td> 徒</td></tr>
+					<tr><td>6</td><td>罗马书</td><td> 罗</td></tr>
+					<tr><td>7</td><td>哥林多前书</td><td> 林前</td></tr>
+					<tr><td>8</td><td>哥林多后书</td><td> 林后</td></tr>
+					<tr><td>9</td><td>加拉太书</td><td> 加</td></tr>
+					<tr><td>10</td><td>以弗所书</td><td> 弗</td></tr>
+					<tr><td>11</td><td>腓力比书</td><td> 腓</td></tr>
+					<tr><td>12</td><td>歌罗西书</td><td> 西</td></tr>
+					<tr><td>13</td><td>帖撒罗尼迦前书</td><td> 帖前</td></tr>
+					<tr><td>14</td><td>帖撒罗尼迦后书</td><td> 帖后</td></tr>
+					<tr><td>15</td><td>提摩太前书</td><td> 提前</td></tr>
+					<tr><td>16</td><td>提摩太后书</td><td> 提后</td></tr>
+					<tr><td>17</td><td>提多书</td><td> 多</td></tr>
+					<tr><td>18</td><td>腓利门书</td><td> 门</td></tr>
+					<tr><td>19</td><td>希伯来书</td><td> 来</td></tr>
+					<tr><td>20</td><td>雅各书</td><td> 雅</td></tr>
+					<tr><td>21</td><td>彼得前书</td><td> 彼前</td></tr>
+					<tr><td>22</td><td>彼得后书</td><td> 彼后</td></tr>
+					<tr><td>23</td><td>约翰一书</td><td> 约壹</td></tr>
+					<tr><td>24</td><td>约翰二书</td><td> 约貳</td></tr>
+					<tr><td>25</td><td>约翰三书</td><td> 约叁</td></tr>
+					<tr><td>26</td><td>犹大书</td><td> 犹</td></tr>
+					<tr><td>27</td><td>启示录</td><td> 启</td></tr>
+				</table>
+			</div>
+		</article>
+	</div>
+
+	<script>
+		const toptag = document.querySelector("section:nth-child(1)")
+		const bottom = document.querySelector("section:nth-child(3)")
+		const recite = document.querySelector("p.recite")
+		const title = document.querySelector("p.title")
+		const article = document.querySelector("#page .tb")
+		recite.classList.add("show")
+		article.classList.add("show")
+
+	// console.log(article)
+		toptag.addEventListener("click", (e) => {
+			e.preventDefault()
+			if (e.target.tagName === "SECTION") {
+				if (article.classList.contains("show")) {
+					article.classList.remove("show")
+				}
+			}
+		})
+
+		article.addEventListener("click", (e) => {
+			e.preventDefault()
+			console.log(e.target.tagName)
+			if (e.target.tagName === "ARTICLE") {
+				article.classList.add("show")
+			}
+		})
+
+
+		bottom.addEventListener("click", (e) => {
+			e.preventDefault()
+			if (e.target.tagName === 'P') {
+				if (recite.classList.contains("show")) {
+					recite.classList.remove("show")
+					if (!title.classList.contains("show")) {
+						title.classList.add("show")
+					}
+				} else {
+					recite.classList.add("show")
+					if (title.classList.contains("show")) {
+						title.classList.remove("show")
+					}
+				}
+			}
+		})
+
+	</script>
+</body>
+</html>
