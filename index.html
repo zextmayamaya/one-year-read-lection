@@ -4,6 +4,45 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Document</title>
+	<script src="daily_recite.js"></script>
+	<script>
+		// 计划列表
+		const plan = [
+			["圣经顺序全年阅读计划", "sortedByDefault.js"],
+			["新旧约对照全年阅读计划", "sortedByNewOld.js"],
+			["年代顺序全年阅读计划", "sortedByHistory.js"],
+			["安慰与关爱全年阅读计划", "sortedByComfort.js"],
+			["智慧书全年阅读计划", "sortedByWisdom.js"],
+			["新约全年阅读计划", "sortedByNewTestament.js"]
+		]
+
+		// 定义加载文件函数
+		function loadfile(f) {
+			return new Promise((resolve, reject) => {
+				const tagScript = document.createElement("script")
+				tagScript.src = f
+				tagScript.addEventListener("load", resolve)
+				tagScript.addEventListener("error", reject)
+				document.head.appendChild(tagScript)
+			})
+		}
+		// 初始化每年的计划
+		var updatePlan = {
+		// ----------- 修改计划 ----------- start
+			// 值从 0 - 5 代表不同的计划
+			planName: plan[3][0],
+			planFile: plan[3][1]
+		// ----------- 修改计划 ----------- end
+		}
+
+		// 定义个全局变量，用来复制文件中的数组
+		var addDoubleDay
+		(async() => {
+			await loadfile(updatePlan.planFile)
+			addDoubleDay = Array.from(oneyear)
+		})()
+
+	</script>
 	<style>
 		* {
 			margin: 0;
@@ -18,7 +57,7 @@
 			height: 100vh;
 			display: flex;
 			justify-content: center;
-			margin: 0, auto;
+			margin: 0 auto;
 			background-color: #F4E6C2;
 		}
 		.main{
@@ -162,18 +201,18 @@
 		<div class="main">
 			<section>缩写对照表</section>
 			<section>
-				<div class="date">{{.Day}}</div>
+				<div class="date">日期</div>
 				<div class="lection">
 					<p>今日阅读</p>
 					<p>
-						<b>{{.Lection}}</b>
+						<b>段落</b>
 					</p>
-					<p>{{.Type}}</p>
+					<p>段落类型</p>
 				</div>
 			</section>
 			<section>
 				<p class="title">背诵经节</p>
-				<p class="recite">{{.Recite}}</p>
+				<p class="recite">背诵</p>
 			</section>
 		</div>
 
@@ -258,15 +297,73 @@
 	</div>
 
 	<script>
+		// 等待动态加载本地文件
+		setTimeout(() => {
+
 		const toptag = document.querySelector("section:nth-child(1)")
 		const bottom = document.querySelector("section:nth-child(3)")
 		const recite = document.querySelector("p.recite")
 		const title = document.querySelector("p.title")
 		const article = document.querySelector("#page .tb")
+
+		// 经节内容控件汇总
+		const mainContent = document.querySelector("section:nth-child(2)")
+		const dateNote = mainContent.querySelector(".date")
+		const lectionNote = mainContent.querySelector(".lection p:nth-child(2) b")
+		const typeNote = mainContent.querySelector(".lection p:nth-child(3)")
+
+		// 添加隐藏css类
 		recite.classList.add("show")
 		article.classList.add("show")
 
-	// console.log(article)
+		// 定义内部循环变量
+		let curr
+		let firstDay
+		let tillnow
+		let index
+		let i
+
+		// 为数组添加七天间隔，注意 sunday 的值是控制周日的位置
+		const sunday = 3
+		for (i = 0, j = sunday; i < 366; i++) {
+			if (j == 6) {
+				j = 0
+				// 插入元素
+				addDoubleDay.splice(i, 0, "主日敬拜")
+				continue
+			} else if (j == 5) {
+				// 插入元素
+				if (addDoubleDay[i] === undefined) {
+					break
+				}
+				addDoubleDay.splice(i, 0, "周末休息了")
+			}
+			j++
+		}
+
+		const addWeekend = {
+			// 只有此计划可以添加周末
+			type: updatePlan.planName,
+			file: updatePlan.planFile
+		}
+
+		// 初始化控件变量
+		i = getIndexDay()
+		typeNote.innerHTML = addWeekend.type
+		dateNote.innerHTML = new Date().toLocaleDateString()
+		lectionNote.innerHTML = addWeekend.file === "sortedByNewTestament.js" ? addDoubleDay[i] : oneyear[i]
+		recite.innerHTML = daily_lections[i]
+    // 循环为页面赋值
+		setInterval(() => {
+			// 获取每天的索引时间
+			i = getIndexDay()
+			// 为当天的日期赋值
+			dateNote.innerHTML = new Date().toLocaleDateString()
+			// 为当天读的经节赋值
+			lectionNote.innerHTML = oneyear[i]
+			// 为当天的背诵赋值
+			recite.innerHTML = daily_lections[i]
+		}, 60 * 60 * 1000)
 		toptag.addEventListener("click", (e) => {
 			e.preventDefault()
 			if (e.target.tagName === "SECTION") {
@@ -278,12 +375,10 @@
 
 		article.addEventListener("click", (e) => {
 			e.preventDefault()
-			console.log(e.target.tagName)
 			if (e.target.tagName === "ARTICLE") {
 				article.classList.add("show")
 			}
 		})
-
 
 		bottom.addEventListener("click", (e) => {
 			e.preventDefault()
@@ -301,6 +396,16 @@
 				}
 			}
 		})
+		}, 1000)
+
+		// 获取当天在一年中的索引
+		function getIndexDay() {
+			curr = new Date()
+			firstDay = new Date(curr.getFullYear(), 0, 1)
+			tillnow = curr.getTime() - firstDay.getTime()
+			index = parseInt(tillnow / (24 * 60 * 60 * 1000))
+			return index
+		}
 
 	</script>
 </body>
